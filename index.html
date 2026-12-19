@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore internships, find your next opportunity and apply online.">
+  <meta name="theme-color" content="#102a43">
+  <title>InternHub — Find your next opportunity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="/" aria-label="InternHub home"><span class="brand-mark">i</span> InternHub</a>
+      <div class="nav-links"><a href="#opportunities">Opportunities</a><a href="#how-it-works">How it works</a></div>
+      <a class="nav-cta" href="#opportunities">Explore internships <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR CAREER STARTS HERE</p>
+          <h1>Make your next<br><span>move count.</span></h1>
+          <p class="hero-description">Find meaningful internships, build real-world skills, and take the first step toward a career you love.</p>
+          <a class="primary-button" href="#opportunities">Find an internship <span aria-hidden="true">→</span></a>
+          <div class="hero-proof"><div class="avatar-stack" aria-hidden="true"><i>R</i><i>A</i><i>K</i><i>S</i></div><span>Opportunities for curious minds</span></div>
+        </div>
+        <div class="hero-art" aria-label="Illustration of a career journey" role="img">
+          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+          <div class="art-card card-top"><span class="art-icon">✦</span><div><b>New opportunity</b><small>Your next chapter awaits</small></div></div>
+          <div class="art-main"><div class="art-sun"></div><div class="art-hill hill-one"></div><div class="art-hill hill-two"></div><div class="art-path"></div><div class="art-flag">GO</div></div>
+          <div class="art-card card-bottom"><span class="check-icon">✓</span><div><b>Skills in action</b><small>Learn by doing</small></div></div>
+          <span class="spark spark-one">✳</span><span class="spark spark-two">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats wrap" aria-label="Portal highlights">
+      <div><strong>Real-world</strong><span>Learning opportunities</span></div>
+      <div><strong>Multiple fields</strong><span>Explore your interests</span></div>
+      <div><strong>One simple step</strong><span>Apply with confidence</span></div>
+    </section>
+
+    <section class="opportunities section wrap" id="opportunities">
+      <div class="section-heading">
+        <div><p class="eyebrow">FIND YOUR FIT</p><h2>Explore opportunities</h2><p class="muted">A good place to start. A great place to grow.</p></div>
+        <span class="live-label"><i></i> Updated opportunities</span>
+      </div>
+      <div class="filters">
+        <label class="search-box"><span aria-hidden="true">⌕</span><span class="sr-only">Search internships</span><input id="searchInput" type="search" placeholder="Search role, company or location..." autocomplete="off"></label>
+        <label class="sr-only" for="categoryFilter">Filter by category</label>
+        <select id="categoryFilter"><option>All</option><option>Technology</option><option>Data</option><option>Cloud</option><option>Design</option><option>Security</option></select>
+      </div>
+      <p id="resultCount" class="result-count" aria-live="polite">Loading opportunities...</p>
+      <div id="internshipList" class="job-grid" aria-live="polite" aria-busy="true">
+        <div class="loading-card">Loading internships…</div>
+      </div>
+      <div id="emptyState" class="empty-state" hidden><span>⌕</span><h3>No matching internships</h3><p>Try a different keyword or category.</p></div>
+      <div id="errorState" class="error-state" hidden>We couldn't load opportunities. Check your connection and <button id="retryButton" class="text-button">try again</button>.</div>
+    </section>
+
+    <section class="how-section" id="how-it-works">
+      <div class="wrap">
+        <div class="section-heading centered"><div><p class="eyebrow">YOUR NEXT STEP</p><h2>Simple from start to submit</h2><p class="muted">A clear path from browsing to applying.</p></div></div>
+        <div class="steps">
+          <article><span class="step-number">01</span><div class="step-icon">⌕</div><h3>Discover</h3><p>Browse roles and find an opportunity that matches your interests.</p></article>
+          <article><span class="step-number">02</span><div class="step-icon">↗</div><h3>Prepare</h3><p>Review the details and get your resume link ready to share.</p></article>
+          <article><span class="step-number">03</span><div class="step-icon">✓</div><h3>Apply</h3><p>Complete the application form and take your next step.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="wrap footer-inner"><a class="brand footer-brand" href="/"><span class="brand-mark">i</span> InternHub</a><p>Built to help emerging talent take the next step.</p><span>© <span id="year"></span> InternHub</span></div></footer>
+
+  <dialog id="applicationDialog" class="application-dialog" aria-labelledby="dialogTitle">
+    <div class="dialog-head"><div><p class="eyebrow">TAKE THE NEXT STEP</p><h2 id="dialogTitle">Apply for this role</h2><p id="dialogCompany" class="muted"></p></div><button id="closeDialog" class="close-button" aria-label="Close application form">×</button></div>
+    <form id="applicationForm" novalidate>
+      <input type="hidden" id="internshipId" name="internshipId">
+      <div class="form-row"><label for="fullName">Full name <span>*</span></label><input id="fullName" name="fullName" maxlength="80" required autocomplete="name"><small class="field-error" data-error="fullName"></small></div>
+      <div class="form-row"><label for="email">Email address <span>*</span></label><input id="email" name="email" type="email" maxlength="120" required autocomplete="email"><small class="field-error" data-error="email"></small></div>
+      <div class="form-row"><label for="phone">Phone number <span>*</span></label><input id="phone" name="phone" maxlength="20" required autocomplete="tel"><small class="field-error" data-error="phone"></small></div>
+      <div class="form-row"><label for="resumeUrl">Resume link (HTTPS) <span>*</span></label><input id="resumeUrl" name="resumeUrl" type="url" placeholder="https://..." maxlength="500" required><small class="field-error" data-error="resumeUrl"></small></div>
+      <div class="form-row"><label for="coverNote">Short note <span class="optional">(optional)</span></label><textarea id="coverNote" name="coverNote" rows="3" maxlength="1000" placeholder="Tell us briefly why you're interested."></textarea><small class="field-error" data-error="coverNote"></small></div>
+      <p class="form-privacy">Your details are used only to process this demo application.</p>
+      <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+      <button id="submitApplication" class="primary-button submit-button" type="submit">Submit application <span aria-hidden="true">→</span></button>
+    </form>
+  </dialog>
+</body>
+</html>
